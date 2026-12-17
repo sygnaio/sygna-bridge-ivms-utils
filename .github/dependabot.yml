@@ -24,3 +24,9 @@ updates:
     schedule:
       interval: "daily"
     target-branch: "dev"
+  # github actions (this repo has no dev branch, so target master)
+  - package-ecosystem: "github-actions"
+    directory: "/"
+    schedule:
+      interval: "monthly"
+    target-branch: "master"

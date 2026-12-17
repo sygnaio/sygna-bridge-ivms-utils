@@ -9,7 +9,6 @@ on:
       - .github/workflows/publish-ts.yml
 
 permissions:
-  id-token: write  # Required for OIDC
   contents: read
 
 defaults:
@@ -19,9 +18,14 @@ defaults:
 jobs:
   publish-ts:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write  # Required for OIDC (npm trusted publishing), this job only
+      contents: read
     steps:
       - name: Checkout code
-        uses: actions/checkout@v2
+        uses: actions/checkout@0717577d45739eb3c851188b29f50ed6c0b2194e # v2
+        with:
+          persist-credentials: false
 
       - name: Download OpenAPI codegen jar
         run: |
@@ -49,7 +53,7 @@ jobs:
           rm -rf ../tmp
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: '24'
           registry-url: https://registry.npmjs.org/
